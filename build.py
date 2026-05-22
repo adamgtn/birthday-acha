@@ -30,5 +30,11 @@ html = html.replace("{{MUSIC_MP3}}", f"data:audio/mpeg;base64,{music_b64}")
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT.write_bytes(html.encode("utf-8"))
+
+# Also write to root index.html for GitHub Pages clean URL
+ROOT_INDEX = ROOT / "index.html"
+ROOT_INDEX.write_bytes(html.encode("utf-8"))
+
 size_mb = OUTPUT.stat().st_size / (1024 * 1024)
 print(f"Built {OUTPUT} ({size_mb:.2f} MB)")
+print(f"Built {ROOT_INDEX} ({size_mb:.2f} MB)")
