@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF1E4">
+<title>Happy Birthday, Acha 💗 — sebuah ucapan dari Mark Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+button { background: none; border: none; cursor: pointer; font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+:root {
+  /* palette */
+  --cream: #FBF1E4;
+  --cream-deep: #F4E4CC;
+  --peach: #FCD9B6;
+  --rose: #F8B4C4;
+  --rose-deep: #F08FA9;
+  --hot-pink: #EC5E8A;
+  --navy: #2B2D6E;
+  --navy-deep: #1A1B47;
+  --gold: #E8B14C;
+  --mint: #B8E0D2;
+  --paper: #FFFBF3;
+  --ink: #3A2A4D;
+
+  /* type */
+  --display: "Fraunces", "Fredoka", serif;
+  --body: "Quicksand", system-ui, sans-serif;
+  --hand: "Caveat", cursive;
+
+  /* effects */
+  --soft-shadow: 0 30px 60px -25px rgba(43, 45, 110, 0.25), 0 12px 28px -18px rgba(236, 94, 138, 0.2);
+  --card-shadow: 0 50px 100px -40px rgba(43, 45, 110, 0.35), 0 20px 40px -25px rgba(236, 94, 138, 0.25);
+  --bubble-shadow: 0 14px 30px -12px rgba(43, 45, 110, 0.18);
+}
+
+/* ---------- BODY / BACKGROUND ---------- */
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 90% 60% at 15% 10%, rgba(248, 180, 196, 0.45), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 20%, rgba(252, 217, 182, 0.55), transparent 65%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(184, 224, 210, 0.4), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(232, 177, 76, 0.25), transparent 70%),
+    linear-gradient(160deg, #FFF6E9 0%, #FBF1E4 45%, #F8E4D5 100%);
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.3) 0%, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,0.35) 0%, transparent 1px);
+  background-size: 3px 3px, 5px 5px, 4px 4px;
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+/* subtle grain */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.4  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+}
+
+/* ---------- CANVASES ---------- */
+#bg-canvas, #fx-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+}
+#bg-canvas { z-index: 3; }
+#fx-canvas { z-index: 50; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed; z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  pointer-events: none;
+}
+.hud > * { pointer-events: auto; }
+.hud-top { top: clamp(14px, 3vw, 28px); right: clamp(14px, 3vw, 28px); }
+.hud-top-left { top: clamp(14px, 3vw, 28px); left: clamp(14px, 3vw, 28px); }
+.hud-bottom {
+  bottom: clamp(16px, 3vw, 32px);
+  left: 50%; transform: translateX(-50%);
+  flex-direction: column;
+}
+
+.icon-btn {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 251, 243, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--bubble-shadow);
+  border: 1.5px solid rgba(43, 45, 110, 0.08);
+  font-size: 18px;
+  color: var(--navy);
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), background 0.2s;
+}
+.icon-btn:hover { transform: scale(1.08) rotate(-3deg); background: var(--paper); }
+.icon-btn:active { transform: scale(0.95); }
+.icon-btn[data-on="false"] { opacity: 0.55; }
+
+.progress {
+  display: flex; gap: 8px; align-items: center;
+  padding: 8px 14px;
+  background: rgba(255, 251, 243, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 99px;
+  box-shadow: var(--bubble-shadow);
+  border: 1.5px solid rgba(43, 45, 110, 0.06);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.progress.hide {
+  opacity: 0; transform: translateY(20px); pointer-events: none;
+}
+.progress-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(43, 45, 110, 0.18);
+  transition: all 0.45s cubic-bezier(.34,1.56,.64,1);
+}
+.progress-dot.done { background: var(--rose-deep); }
+.progress-dot.active {
+  width: 22px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--hot-pink), var(--rose-deep));
+  box-shadow: 0 0 12px rgba(236, 94, 138, 0.45);
+}
+
+/* ---------- SCENE FRAMEWORK ---------- */
+.app {
+  position: relative; z-index: 10;
+  width: 100%; height: 100vh; height: 100dvh;
+  overflow: hidden;
+}
+.scene {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(60px, 9vh, 100px) clamp(16px, 4vw, 40px) clamp(80px, 11vh, 110px);
+  opacity: 0; pointer-events: none;
+  transform: scale(0.96);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(.22,1,.36,1);
+}
+.scene[data-active="true"] {
+  opacity: 1; pointer-events: auto; transform: scale(1);
+}
+.scene[data-active="true"] .anim-in {
+  animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) both;
+}
+.scene[data-active="true"] .anim-in.d1 { animation-delay: 0.15s; }
+.scene[data-active="true"] .anim-in.d2 { animation-delay: 0.3s; }
+.scene[data-active="true"] .anim-in.d3 { animation-delay: 0.45s; }
+.scene[data-active="true"] .anim-in.d4 { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+  60% { transform: scale(1.1) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) translateX(0); opacity: 1; }
+  25% { transform: scale(1.05, 0.95) translateX(-1px); opacity: 0.95; }
+  50% { transform: scale(0.97, 1.05) translateX(1.5px); opacity: 1; }
+  75% { transform: scale(1.03, 0.98) translateX(-0.5px); opacity: 0.9; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(236, 94, 138, 0.35); }
+  50% { box-shadow: 0 0 60px rgba(236, 94, 138, 0.65); }
+}
+
+/* ---------- CARD (used by all story scenes) ---------- */
+.card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(16px, 2.5vw, 28px);
+  max-width: min(420px, 92vw);
+  width: 100%;
+}
+
+.img-frame {
+  position: relative;
+  width: clamp(220px, 60vw, 320px);
+  aspect-ratio: 3 / 4;
+  border-radius: 32px;
+  overflow: visible;
+  animation: float-bob 6s ease-in-out infinite;
+}
+.img-frame::before {
+  content: ""; position: absolute; inset: -8px;
+  background: linear-gradient(135deg, var(--rose), var(--peach), var(--mint));
+  border-radius: 40px;
+  opacity: 0.5;
+  filter: blur(20px);
+  z-index: -1;
+}
+.img-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 30%;
+  border-radius: 28px;
+  box-shadow: var(--card-shadow);
+  border: 4px solid var(--paper);
+}
+/* scenes where the focal point is lower (cake, body posture) need different crop */
+.scene-4 .img-frame img,
+.scene-5 .img-frame img,
+.scene-8 .img-frame img { object-position: center 45%; }
+
+/* decorations around the image */
+.decor {
+  position: absolute;
+  pointer-events: none;
+  font-size: 24px;
+  filter: drop-shadow(0 4px 10px rgba(236, 94, 138, 0.3));
+}
+.decor.float { animation: float-bob 4s ease-in-out infinite; }
+.decor.spin { animation: spin-slow 12s linear infinite; }
+.decor.wiggle { animation: wiggle 3s ease-in-out infinite; }
+
+/* ---------- DIALOGUE ---------- */
+.dialogue {
+  position: relative;
+  width: 100%;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.speaker {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--hand);
+  font-size: 22px;
+  color: var(--navy);
+  padding-left: 4px;
+}
+.speaker .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--hot-pink);
+  box-shadow: 0 0 10px var(--hot-pink);
+}
+.speaker.acha .dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+.bubble {
+  position: relative;
+  background: var(--paper);
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: var(--bubble-shadow);
+  font-size: clamp(15px, 3.4vw, 17px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--ink);
+  border: 1.5px solid rgba(43, 45, 110, 0.06);
+}
+.bubble::before {
+  content: ""; position: absolute;
+  top: -10px; left: 28px;
+  width: 18px; height: 18px;
+  background: var(--paper);
+  border-left: 1.5px solid rgba(43, 45, 110, 0.06);
+  border-top: 1.5px solid rgba(43, 45, 110, 0.06);
+  transform: rotate(45deg);
+}
+.bubble.thought {
+  border-radius: 28px;
+  background: linear-gradient(180deg, #FFF, var(--paper));
+}
+.bubble.thought::before {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid rgba(43, 45, 110, 0.06);
+  transform: none;
+  top: -8px;
+}
+.bubble.thought::after {
+  content: ""; position: absolute;
+  top: -22px; left: 34px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid rgba(43, 45, 110, 0.06);
+}
+.bubble.right::before { left: auto; right: 28px; }
+.bubble.shout {
+  background: linear-gradient(135deg, var(--hot-pink), var(--rose-deep));
+  color: white;
+  border: none;
+  font-weight: 700;
+  text-align: center;
+  font-size: clamp(17px, 4vw, 20px);
+  letter-spacing: 0.3px;
+}
+.bubble.shout::before { background: var(--hot-pink); border-color: transparent; }
+
+.bubble p { margin: 0; }
+.bubble p + p { margin-top: 8px; }
+
+.typed { display: inline; }
+.caret {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: var(--hot-pink);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.9s steps(2) infinite;
+}
+@keyframes blink { to { opacity: 0; } }
+
+.heart-tag {
+  color: var(--hot-pink);
+  font-weight: 700;
+}
+
+/* ---------- NEXT BUTTON ---------- */
+.next-btn {
+  position: relative;
+  margin-top: 4px;
+  padding: 13px 28px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  color: var(--paper);
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 12px 25px -10px var(--navy);
+  display: inline-flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  pointer-events: none;
+}
+.next-btn.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.next-btn:hover { box-shadow: 0 16px 35px -10px var(--navy); transform: translateY(-2px); }
+.next-btn:active { transform: translateY(0); }
+.next-btn .arrow { display: inline-block; transition: transform 0.3s; }
+.next-btn:hover .arrow { transform: translateX(4px); }
+
+.tap-hint {
+  position: absolute;
+  bottom: -34px; left: 50%; transform: translateX(-50%);
+  font-family: var(--hand);
+  font-size: 18px;
+  color: var(--rose-deep);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s;
+  white-space: nowrap;
+}
+.tap-hint.show { opacity: 0.85; animation: bob-hint 1.6s ease-in-out infinite; }
+@keyframes bob-hint {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(4px); }
+}
+
+/* ---------- INTRO SCENE ---------- */
+.scene-intro {
+  flex-direction: column;
+}
+.intro-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  max-width: 520px;
+}
+.intro-eyebrow {
+  font-family: var(--hand);
+  font-size: clamp(20px, 4.5vw, 26px);
+  color: var(--rose-deep);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.intro-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(46px, 12vw, 88px);
+  line-height: 0.95;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+}
+.intro-title .word { display: block; }
+.intro-title .hl {
+  background: linear-gradient(135deg, var(--hot-pink), var(--rose-deep), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  font-variation-settings: "opsz" 144;
+  position: relative;
+}
+.intro-title .hl::after {
+  content: "";
+  position: absolute;
+  bottom: 0.1em; left: 5%; right: 5%;
+  height: 0.18em;
+  background: linear-gradient(90deg, transparent, var(--hot-pink), transparent);
+  opacity: 0.25;
+  border-radius: 99px;
+}
+.intro-sub {
+  font-family: var(--body);
+  font-size: clamp(15px, 3.5vw, 18px);
+  color: var(--ink);
+  margin-top: 18px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+.intro-sub em {
+  font-family: var(--hand);
+  font-style: normal;
+  font-size: 1.35em;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.start-btn {
+  margin-top: 36px;
+  padding: 16px 34px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--hot-pink), var(--rose-deep));
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  text-transform: lowercase;
+  box-shadow: 0 20px 40px -15px var(--hot-pink), 0 0 0 0 var(--hot-pink);
+  display: inline-flex; align-items: center; gap: 12px;
+  transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+.start-btn:hover { transform: translateY(-3px) scale(1.02); }
+.start-btn .arrow { font-size: 20px; transition: transform 0.3s; }
+.start-btn:hover .arrow { transform: translateX(6px); }
+.intro-tip {
+  margin-top: 20px;
+  font-family: var(--hand);
+  font-size: 17px;
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+/* intro floating elements */
+.intro-balloons {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.intro-balloon {
+  position: absolute;
+  font-size: clamp(28px, 5vw, 36px);
+  filter: drop-shadow(0 8px 16px rgba(236, 94, 138, 0.2));
+  animation: balloon-rise 18s linear infinite;
+}
+@keyframes balloon-rise {
+  0% { transform: translateY(120vh) rotate(-5deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-30vh) rotate(8deg); opacity: 0; }
+}
+
+/* ---------- SCENE-SPECIFIC EXTRAS ---------- */
+
+/* Scene 1: thinking idea bubbles around head */
+.idea-bubble {
+  position: absolute;
+  background: var(--paper);
+  border-radius: 50%;
+  padding: 8px;
+  font-size: 18px;
+  box-shadow: var(--bubble-shadow);
+  border: 1.5px solid rgba(43, 45, 110, 0.06);
+  animation: idea-pop 3s ease-in-out infinite;
+}
+@keyframes idea-pop {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.9; }
+  50% { transform: scale(1.15) translateY(-6px); opacity: 1; }
+}
+
+/* Scene 2: ribbon overlay on gift */
+.ribbon-overlay {
+  position: absolute;
+  pointer-events: none;
+  font-size: 32px;
+  opacity: 0;
+  transform: scale(0) rotate(-30deg);
+  transition: all 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+.ribbon-overlay.show { opacity: 1; transform: scale(1) rotate(0deg); }
+
+/* Scene 3: handwritten card */
+.card-paper {
+  margin-top: 8px;
+  width: 100%;
+  padding: 20px 22px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0)),
+    var(--paper);
+  border-radius: 14px;
+  box-shadow: var(--bubble-shadow), inset 0 0 0 1px rgba(43, 45, 110, 0.05);
+  font-family: var(--hand);
+  font-size: clamp(20px, 4.5vw, 24px);
+  line-height: 1.4;
+  color: var(--navy);
+  transform: rotate(-1.5deg);
+  position: relative;
+  min-height: 110px;
+}
+.card-paper::before {
+  content: "";
+  position: absolute; top: 12px; right: 14px;
+  width: 22px; height: 22px;
+  background: radial-gradient(circle, var(--rose) 30%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.card-paper .line {
+  display: block;
+  min-height: 1.4em;
+}
+.card-paper .signature {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.85em;
+  color: var(--hot-pink);
+  text-align: right;
+  font-weight: 700;
+}
+
+/* Scene 4: blow candle button */
+.blow-btn {
+  margin-top: 2px;
+  padding: 12px 24px;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px dashed var(--rose-deep);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s;
+}
+.blow-btn:hover { background: var(--rose); color: white; border-style: solid; }
+.blow-btn:disabled { opacity: 0.5; cursor: default; }
+.blow-btn .ic { font-size: 18px; }
+
+.candle-fx {
+  position: absolute;
+  width: 30px; height: 50px;
+  pointer-events: none;
+  display: flex; flex-direction: column; align-items: center;
+  transition: opacity 0.5s;
+  z-index: 3;
+}
+.candle-fx::before {
+  content: ""; position: absolute;
+  width: 60px; height: 60px;
+  top: -15px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 184, 76, 0.55) 0%, rgba(255, 217, 61, 0.25) 30%, transparent 65%);
+  border-radius: 50%;
+  animation: glow-flicker 0.6s ease-in-out infinite alternate;
+  z-index: -1;
+}
+@keyframes glow-flicker {
+  from { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+.candle-fx.out::before { opacity: 0; transition: opacity 0.4s; }
+.candle-fx .flame {
+  width: 14px; height: 22px;
+  background: radial-gradient(ellipse at center bottom, #FFD93D, #FF8C42 70%, transparent);
+  border-radius: 50% 50% 30% 30% / 70% 70% 30% 30%;
+  animation: flicker 0.35s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #FFB84C);
+}
+.candle-fx.out .flame { opacity: 0; transition: opacity 0.3s; }
+.candle-fx .smoke {
+  position: absolute;
+  top: -10px;
+  width: 6px; height: 30px;
+  background: linear-gradient(180deg, transparent, rgba(180,180,180,0.5), transparent);
+  border-radius: 50%;
+  opacity: 0;
+}
+.candle-fx.out .smoke {
+  animation: smoke 2s ease-out forwards;
+}
+@keyframes smoke {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-40px) scale(2); }
+}
+
+/* Scene 5: pop cannon */
+.pop-btn {
+  margin-top: 8px;
+  padding: 18px 38px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #FFD93D, var(--gold), var(--hot-pink));
+  background-size: 200% 200%;
+  color: white;
+  font-family: var(--display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(22px, 5vw, 28px);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 0 25px 50px -15px var(--hot-pink), inset 0 -4px 0 rgba(0,0,0,0.15);
+  transition: all 0.2s;
+  animation: shimmer 3s linear infinite, glow-pulse 1.8s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.pop-btn:hover { transform: scale(1.05) rotate(-2deg); }
+.pop-btn:active { transform: scale(0.95); }
+.pop-btn:disabled { animation: none; opacity: 0.6; cursor: default; }
+
+/* Scene 6: phone notification overlay */
+.notif {
+  position: absolute;
+  top: 28%; right: -10px;
+  width: 220px;
+  background: rgba(30, 30, 40, 0.92);
+  backdrop-filter: blur(12px);
+  color: white;
+  padding: 12px 14px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px -12px rgba(0,0,0,0.4);
+  font-size: 13px;
+  transform: translateX(120%) rotate(8deg);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(.34,1.56,.64,1);
+  z-index: 5;
+}
+.notif.show { transform: translateX(0) rotate(-3deg); opacity: 1; }
+.notif .from {
+  font-weight: 700; font-size: 12px;
+  color: #FFB4D6;
+  margin-bottom: 2px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.notif .from .time { font-weight: 400; opacity: 0.6; }
+.notif .body { line-height: 1.4; }
+
+/* Scene 7: heart burst */
+.gift-clickable {
+  position: absolute;
+  bottom: 8%; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(236, 94, 138, 0.3), transparent 70%);
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid; place-items: center;
+  z-index: 4;
+}
+.gift-clickable::before {
+  content: "tap";
+  position: absolute;
+  bottom: -22px;
+  font-family: var(--hand);
+  font-size: 16px;
+  color: var(--hot-pink);
+  font-weight: 700;
+  animation: pulse-text 1.5s ease-in-out infinite;
+}
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Scene 8: wish words floating up */
+.wish-word {
+  position: absolute;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--hot-pink);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 30;
+  filter: drop-shadow(0 4px 8px rgba(236, 94, 138, 0.3));
+}
+.wish-word.go {
+  animation: wish-rise 4.5s ease-out forwards;
+}
+@keyframes wish-rise {
+  0%   { opacity: 0; transform: translateY(0) scale(0.4); }
+  12%  { opacity: 1; transform: translateY(-12px) scale(1.15); }
+  70%  { opacity: 1; transform: translateY(-160px) scale(1); }
+  100% { opacity: 0; transform: translateY(-260px) scale(0.85); }
+}
+
+/* ---------- FINALE ---------- */
+.scene-finale {
+  padding: 40px 20px;
+}
+.finale-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  max-width: 560px;
+  width: 100%;
+}
+.finale-img-wrap {
+  position: relative;
+  width: clamp(180px, 50vw, 240px);
+  margin-bottom: 18px;
+}
+.finale-img-wrap .img-frame {
+  width: 100%;
+  animation: float-bob 5s ease-in-out infinite, finale-spin 12s ease-in-out infinite alternate;
+}
+@keyframes finale-spin {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+.finale-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(36px, 9vw, 64px);
+  line-height: 0.95;
+  background: linear-gradient(135deg, var(--hot-pink), var(--rose-deep), var(--gold) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  font-variation-settings: "opsz" 144;
+}
+.finale-sub {
+  font-family: var(--hand);
+  font-size: clamp(20px, 4.5vw, 26px);
+  color: var(--navy);
+  font-weight: 600;
+  max-width: 420px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.finale-sig {
+  margin-top: 14px;
+  font-family: var(--hand);
+  font-size: 20px;
+  color: var(--rose-deep);
+  letter-spacing: 0.5px;
+}
+.finale-actions {
+  display: flex; gap: 12px; margin-top: 28px;
+  flex-wrap: wrap; justify-content: center;
+}
+.finale-btn {
+  padding: 13px 26px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.finale-btn.primary {
+  background: linear-gradient(135deg, var(--hot-pink), var(--rose-deep));
+  color: white;
+  box-shadow: 0 18px 30px -12px var(--hot-pink);
+}
+.finale-btn.primary:hover { transform: translateY(-2px); }
+.finale-btn.ghost {
+  background: var(--paper);
+  color: var(--navy);
+  border: 1.5px solid rgba(43, 45, 110, 0.15);
+}
+.finale-btn.ghost:hover { background: white; border-color: var(--navy); }
+
+/* ---------- BIG SCREEN ENHANCEMENTS ---------- */
+@media (min-width: 768px) {
+  .card {
+    flex-direction: row;
+    max-width: 880px;
+    align-items: center;
+    gap: 50px;
+  }
+  .img-frame { width: clamp(280px, 35vw, 380px); flex-shrink: 0; }
+  .dialogue { flex: 1; max-width: 420px; }
+  .scene-1 .card, .scene-3 .card, .scene-5 .card, .scene-8 .card, .scene-9 .card {
+    flex-direction: row;
+  }
+  .scene-2 .card, .scene-4 .card, .scene-6 .card, .scene-7 .card {
+    flex-direction: row-reverse;
+  }
+  .scene-2 .bubble::before, .scene-4 .bubble::before,
+  .scene-6 .bubble::before, .scene-7 .bubble::before {
+    left: auto; right: 28px;
+  }
+}
+
+/* ---------- BREATHE-IN STATE (before active) ---------- */
+.scene:not([data-active="true"]) .img-frame {
+  filter: blur(6px);
+}
+
+/* ---------- UTILS ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* === KABOOM: dramatic open-gift explosion === */
+@keyframes kaboomShake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-8px, 5px); }
+  30% { transform: translate(9px, -4px); }
+  45% { transform: translate(-6px, 7px); }
+  60% { transform: translate(7px, -6px); }
+  75% { transform: translate(-4px, 4px); }
+  90% { transform: translate(3px, -2px); }
+}
+body.kaboom { animation: kaboomShake 0.55s ease-out; }
+
+@keyframes flashWhite {
+  0% { opacity: 0; }
+  10% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+.kaboom-flash {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: radial-gradient(circle at 50% 60%, #fff 0%, rgba(255,236,210,0.6) 35%, transparent 70%);
+  opacity: 0;
+}
+.kaboom-flash.go { animation: flashWhite 0.5s ease-out; }
+
+@keyframes btnExplode {
+  0% { transform: scale(1); filter: brightness(1); }
+  25% { transform: scale(1.35); filter: brightness(1.7) saturate(1.4); }
+  60% { transform: scale(0.85) rotate(-2deg); filter: brightness(1.2); }
+  100% { transform: scale(0.7) rotate(0); opacity: 0; }
+}
+.start-btn.exploding {
+  animation: btnExplode 0.55s cubic-bezier(.34,1.56,.64,1) forwards;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div class="kaboom-flash" id="kaboom-flash" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- Background music (MP3, embedded as data URL) -->
+<audio id="bg-music" loop preload="auto" src="{{MUSIC_MP3}}"></audio>
+
+<!-- HUD -->
+<div class="hud hud-top">
+  <button class="icon-btn" id="music-btn" data-on="true" aria-label="Toggle music">
+    <span id="music-icon">♪</span>
+  </button>
+</div>
+
+<div class="hud hud-bottom">
+  <div class="progress" id="progress" role="progressbar" aria-label="Story progress"></div>
+</div>
+
+<main class="app" id="app">
+
+  <!-- ===== SCENE 0: INTRO ===== -->
+  <section class="scene scene-intro" data-scene="0" data-active="true">
+    <div class="intro-balloons" aria-hidden="true">
+      <span class="intro-balloon" style="left: 8%; animation-delay: 0s;">🎈</span>
+      <span class="intro-balloon" style="left: 22%; animation-delay: 4s;">💗</span>
+      <span class="intro-balloon" style="left: 78%; animation-delay: 2s;">🎈</span>
+      <span class="intro-balloon" style="left: 90%; animation-delay: 7s;">✨</span>
+      <span class="intro-balloon" style="left: 50%; animation-delay: 10s;">🎈</span>
+      <span class="intro-balloon" style="left: 35%; animation-delay: 13s;">💝</span>
+      <span class="intro-balloon" style="left: 65%; animation-delay: 16s;">🎈</span>
+    </div>
+    <div class="intro-wrap">
+      <p class="intro-eyebrow anim-in">untuk seseorang yang spesial…</p>
+      <h1 class="intro-title">
+        <span class="word anim-in d1">Happy</span>
+        <span class="word anim-in d2">Birthday,</span>
+        <span class="word hl anim-in d3">Acha</span>
+      </h1>
+      <p class="intro-sub anim-in d4">sebuah ucapan kecil dari <em>Mark Lee</em> 💗</p>
+      <button class="start-btn anim-in d4" id="start-btn">
+        <span>buka kado ini</span>
+        <span class="arrow">→</span>
+      </button>
+      <p class="intro-tip anim-in d4">ketuk untuk memulai cerita</p>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 1: THINKING ===== -->
+  <section class="scene scene-1" data-scene="1">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_1}}" alt="Mark Lee sedang berpikir" loading="lazy">
+        <span class="decor float" style="top:-12px; right:8px;">💭</span>
+        <span class="decor wiggle" style="top:18%; left:-18px; font-size:20px;">💡</span>
+        <span class="decor float" style="bottom:18%; right:-14px; font-size:18px; animation-delay:1s;">✨</span>
+        <span class="idea-bubble" style="top:-8px; left:-8px; animation-delay:0.5s;">?</span>
+        <span class="idea-bubble" style="top:8%; right:-22px; animation-delay:1.2s;">🎁</span>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble thought">
+          <p data-typed="Hmm… Acha ulang tahun hari ini."></p>
+          <p data-typed="Aku harus kasih sesuatu yang super spesial buat dia ✨"></p>
+        </div>
+        <button class="next-btn">lanjut <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 2: PREPARING GIFT ===== -->
+  <section class="scene scene-2" data-scene="2">
+    <div class="card">
+      <div class="img-frame anim-in" id="gift-frame">
+        <img src="{{IMG_2}}" alt="Mark Lee membungkus kado" loading="lazy">
+        <span class="decor float" style="top:-10px; left:8px;">🎀</span>
+        <span class="decor wiggle" style="top:50%; right:-16px; font-size:22px;">🎈</span>
+        <span class="decor float" style="bottom:8%; left:-12px; font-size:20px; animation-delay:1.5s;">💝</span>
+        <span class="ribbon-overlay" id="ribbon" style="top:50%; left:50%; transform:translate(-50%,-50%) scale(0);">🎀</span>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble shout">PERSIAPAN SURPRISE! 🎉</div>
+        <div class="bubble">
+          <p data-typed="Kado, balon, kue, dan doa terbaik..."></p>
+          <p data-typed="semuanya buat Acha 💝"></p>
+        </div>
+        <button class="next-btn">terus dong <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 3: WRITING THE CARD ===== -->
+  <section class="scene scene-3" data-scene="3">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_3}}" alt="Mark Lee menulis kartu ucapan" loading="lazy">
+        <span class="decor float" style="top:-8px; right:14px;">✍️</span>
+        <span class="decor wiggle" style="top:30%; left:-16px; font-size:22px;">💌</span>
+        <span class="decor float" style="bottom:14%; right:-12px; font-size:18px; animation-delay:1s;">✨</span>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble">
+          <p data-typed="Yuk, tulis doa paling tulus buat Acha…"></p>
+        </div>
+        <div class="card-paper" id="letter-paper">
+          <span class="line" id="letter-line-1"></span>
+          <span class="line" id="letter-line-2"></span>
+          <span class="line signature" id="letter-sig"></span>
+        </div>
+        <button class="next-btn">lanjut <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 4: HOLDING CAKE WITH CANDLE ===== -->
+  <section class="scene scene-4" data-scene="4">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_4}}" alt="Mark Lee membawa kue ulang tahun" loading="lazy">
+        <span class="decor float" style="top:-10px; left:12px;">🎂</span>
+        <span class="decor wiggle" style="top:18%; right:-14px;">⭐</span>
+        <span class="decor float" style="bottom:20%; left:-16px; font-size:18px; animation-delay:1s;">✨</span>
+        <div class="candle-fx" id="candle-1" style="top:48%; left:62%;">
+          <div class="smoke"></div>
+          <div class="flame"></div>
+        </div>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble">
+          <p data-typed="Kuenya udah siap nih ✨"></p>
+          <p data-typed="Semoga Acha selalu bahagia hari ini, dan selamanya 💙"></p>
+        </div>
+        <button class="blow-btn" id="blow-btn-1">
+          <span class="ic">💨</span> tiup lilinnya
+        </button>
+        <button class="next-btn">terus <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 5: CONFETTI CANNON ===== -->
+  <section class="scene scene-5" data-scene="5">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_5}}" alt="Mark Lee dengan confetti popper" loading="lazy">
+        <span class="decor wiggle" style="top:8%; left:-18px; font-size:24px;">🎊</span>
+        <span class="decor float" style="top:30%; right:-16px;">🎉</span>
+        <span class="decor wiggle" style="bottom:10%; left:8px; font-size:20px; animation-delay:1s;">⭐</span>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble shout">SAATNYA SURPRISE ACHA! 🎉</div>
+        <div class="bubble">
+          <p data-typed="Tiga... dua... satu..."></p>
+          <p data-typed="ledakkan confettinya! 🎊"></p>
+        </div>
+        <button class="pop-btn" id="pop-btn">POP! 💥</button>
+        <button class="next-btn">lanjut <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 6: ACHA REACTS ===== -->
+  <section class="scene scene-6" data-scene="6">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_6}}" alt="Acha terkejut melihat HP" loading="lazy">
+        <span class="decor float" style="top:-8px; right:-8px;">💗</span>
+        <span class="decor wiggle" style="top:30%; left:-18px; font-size:22px;">⁉️</span>
+        <div class="notif" id="notif">
+          <div class="from">
+            <span>💌 Mark Lee</span>
+            <span class="time">sekarang</span>
+          </div>
+          <div class="body">buka pintu, Cha 🚪✨</div>
+        </div>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker acha"><span class="dot"></span> Acha</div>
+        <div class="bubble">
+          <p data-typed="Eh?! Mark Lee?!"></p>
+          <p data-typed="Ngirim sesuatu? Kok mendadak banget? 😳"></p>
+        </div>
+        <button class="next-btn">lihat dong <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 7: HANDING GIFT ===== -->
+  <section class="scene scene-7" data-scene="7">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_7}}" alt="Mark Lee memberikan kado pada Acha" loading="lazy">
+        <span class="decor wiggle" style="top:-10px; left:50%;">💝</span>
+        <span class="decor float" style="top:30%; left:-14px; font-size:22px;">💗</span>
+        <span class="decor float" style="top:30%; right:-14px; font-size:22px; animation-delay:1s;">✨</span>
+        <button class="gift-clickable" id="gift-btn" aria-label="Buka kado"></button>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble">
+          <p data-typed="Ini buat Acha…"></p>
+          <p data-typed="semoga suka ya 💕"></p>
+        </div>
+        <div class="speaker acha" style="margin-top:6px;"><span class="dot"></span> Acha</div>
+        <div class="bubble right">
+          <p data-typed="Aih, makasih banget Mark Lee! 🥺"></p>
+          <p data-typed="Aku sayang banget sama kamu 💗"></p>
+        </div>
+        <button class="next-btn">lanjut <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 8: TOGETHER WITH CAKE ===== -->
+  <section class="scene scene-8" data-scene="8">
+    <div class="card">
+      <div class="img-frame anim-in">
+        <img src="{{IMG_8}}" alt="Mark Lee dan Acha bersama dengan kue" loading="lazy">
+        <span class="decor float" style="top:-10px; left:10px;">🎂</span>
+        <span class="decor wiggle" style="top:20%; right:-16px; font-size:22px;">🎉</span>
+        <span class="decor float" style="bottom:22%; left:-14px; animation-delay:1s;">⭐</span>
+        <div class="candle-fx" id="candle-2a" style="top:74%; left:42%; width:18px; height:30px;">
+          <div class="smoke"></div>
+          <div class="flame" style="width:8px; height:14px;"></div>
+        </div>
+        <div class="candle-fx" id="candle-2b" style="top:72%; left:52%; width:18px; height:30px;">
+          <div class="smoke"></div>
+          <div class="flame" style="width:8px; height:14px;"></div>
+        </div>
+        <div class="candle-fx" id="candle-2c" style="top:74%; left:62%; width:18px; height:30px;">
+          <div class="smoke"></div>
+          <div class="flame" style="width:8px; height:14px;"></div>
+        </div>
+      </div>
+      <div class="dialogue anim-in d2">
+        <div class="speaker"><span class="dot"></span> Mark Lee</div>
+        <div class="bubble">
+          <p data-typed="Pokoknya Acha the best! ✌️"></p>
+          <p data-typed="Make a wish ya, Cha…"></p>
+        </div>
+        <button class="blow-btn" id="blow-btn-2">
+          <span class="ic">🌬️</span> tiup lilinnya & buat permintaan
+        </button>
+        <div id="acha-melt-wrap" style="display:none;">
+          <div class="speaker acha" style="margin-top:6px;"><span class="dot"></span> Acha</div>
+          <div class="bubble right" id="acha-melt">
+            <p data-typed="Doanya bikin aku meleleh 🫶"></p>
+          </div>
+        </div>
+        <button class="next-btn">akhirnya… <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCENE 9: FINALE ===== -->
+  <section class="scene scene-finale" data-scene="9">
+    <div class="finale-wrap">
+      <div class="finale-img-wrap anim-in">
+        <div class="img-frame">
+          <img src="{{IMG_9}}" alt="Mark Lee dan Acha berfoto bersama" loading="lazy">
+          <span class="decor float" style="top:-12px; left:12px;">💗</span>
+          <span class="decor wiggle" style="top:30%; right:-16px; font-size:22px;">✨</span>
+          <span class="decor float" style="bottom:10%; left:-14px; animation-delay:1s;">🎉</span>
+        </div>
+      </div>
+      <h2 class="finale-title anim-in d1">Happy Birthday,<br>Acha 💗</h2>
+      <p class="finale-sub anim-in d2">
+        Semoga semua mimpi dan harapanmu terkabul,<br>
+        tetap jadi orang paling baik dan paling kuat,<br>
+        dan jangan lupa bahagia — selalu.
+      </p>
+      <p class="finale-sig anim-in d3">— with love, Mark Lee 💌</p>
+      <div class="finale-actions anim-in d4">
+        <button class="finale-btn primary" id="celebrate-btn">
+          <span>🎉</span> rayakan lagi
+        </button>
+        <button class="finale-btn ghost" id="restart-btn">
+          <span>↻</span> ulang dari awal
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+/* ============================================================
+   AUDIO ENGINE (Web Audio API – no external files)
+   ============================================================ */
+const Audio = (() => {
+  let ctx = null;
+  let masterGain = null;
+  let ambientOsc = null;
+  let ambientGain = null;
+  let on = true;
+  let started = false;
+
+  function ensure() {
+    if (ctx) return;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.5;
+      masterGain.connect(ctx.destination);
+    } catch (e) { ctx = null; }
+  }
+
+  function resume() {
+    ensure();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  }
+
+  function chime(freq = 880, dur = 0.35, type = "sine", vol = 0.18) {
+    if (!on) return;
+    ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(now); osc.stop(now + dur + 0.05);
+  }
+
+  function arpeggio(freqs, gap = 0.08, dur = 0.3) {
+    if (!on) return;
+    freqs.forEach((f, i) => setTimeout(() => chime(f, dur, "triangle", 0.15), i * gap * 1000));
+  }
+
+  function pop() {
+    if (!on) return;
+    ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    // burst of noise + pitch sweep
+    const bufferSize = ctx.sampleRate * 0.3;
+    const buf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filt = ctx.createBiquadFilter();
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(2000, now);
+    filt.frequency.exponentialRampToValueAtTime(200, now + 0.25);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.4, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+    src.connect(filt); filt.connect(g); g.connect(masterGain);
+    src.start(now);
+    // descending tonal "pop"
+    chime(660, 0.15, "square", 0.1);
+    setTimeout(() => chime(440, 0.2, "triangle", 0.08), 60);
+  }
+
+  function birthdayTune() {
+    // MP3 is already playing the song — instead trigger a sparkly arpeggio flourish
+    arpeggio([784, 988, 1175, 1568, 1976], 0.06, 0.25);
+  }
+
+  function startAmbient() {
+    if (!on || started) return;
+    started = true;
+    const audio = document.getElementById("bg-music");
+    if (!audio) return;
+    audio.volume = 0;
+    // fade in
+    const play = audio.play();
+    if (play && play.catch) play.catch(() => {});
+    let v = 0;
+    const fadeIn = setInterval(() => {
+      v += 0.04;
+      if (v >= 0.55) { v = 0.55; clearInterval(fadeIn); }
+      audio.volume = v;
+    }, 80);
+  }
+  function stopAmbient() {
+    if (!started) return;
+    started = false;
+    const audio = document.getElementById("bg-music");
+    if (!audio) return;
+    // fade out then pause
+    let v = audio.volume;
+    const fadeOut = setInterval(() => {
+      v -= 0.05;
+      if (v <= 0) { v = 0; clearInterval(fadeOut); audio.pause(); }
+      audio.volume = Math.max(0, v);
+    }, 60);
+  }
+
+  function setOn(v) {
+    on = v;
+    if (!on) stopAmbient();
+    else { resume(); startAmbient(); }
+  }
+  function isOn() { return on; }
+
+  return { resume, chime, arpeggio, pop, birthdayTune, startAmbient, stopAmbient, setOn, isOn };
+})();
+
+/* ============================================================
+   PARTICLE BACKGROUND (always-on dreamy specks)
+   ============================================================ */
+const BgParticles = (() => {
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let W, H, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  const palette = [
+    "rgba(236, 94, 138, 0.7)",  // hot pink
+    "rgba(248, 180, 196, 0.7)", // rose
+    "rgba(232, 177, 76, 0.7)",  // gold
+    "rgba(184, 224, 210, 0.55)",// mint
+    "rgba(255, 251, 243, 0.9)", // cream
+  ];
+  const shapes = ["dot", "sparkle", "heart"];
+
+  function spawn() {
+    const count = Math.floor((W * H) / 22000);
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.6 + Math.random() * 2.6,
+        c: palette[Math.floor(Math.random() * palette.length)],
+        s: shapes[Math.floor(Math.random() * shapes.length)],
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: -(0.05 + Math.random() * 0.25),
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.01,
+        twinkle: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function drawSparkle(x, y, r, c, rot) {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2;
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(ang) * r * 3, Math.sin(ang) * r * 3);
+      ctx.lineTo(Math.cos(ang + 0.4) * r, Math.sin(ang + 0.4) * r);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawHeart(x, y, r, c) {
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(r * 0.4, r * 0.4);
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(0, 1.5);
+    ctx.bezierCurveTo(-3, -1.5, -3, 1, 0, 3);
+    ctx.bezierCurveTo(3, 1, 3, -1.5, 0, 1.5);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      p.twinkle += 0.04;
+      const alpha = 0.55 + Math.sin(p.twinkle) * 0.35;
+      const c = p.c.replace(/[\d.]+\)$/, alpha.toFixed(2) + ")");
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      if (p.s === "dot") {
+        ctx.fillStyle = c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      } else if (p.s === "sparkle") {
+        drawSparkle(p.x, p.y, p.r, c, p.rot);
+      } else {
+        drawHeart(p.x, p.y, p.r, c);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("resize", () => { resize(); spawn(); });
+  resize(); spawn(); frame();
+  return {};
+})();
+
+/* ============================================================
+   FX CANVAS (confetti, fireworks, hearts)
+   ============================================================ */
+const Fx = (() => {
+  const canvas = document.getElementById("fx-canvas");
+  const ctx = canvas.getContext("2d");
+  let W, H, dpr;
+  let parts = [];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize); resize();
+
+  const confettiColors = ["#EC5E8A", "#F8B4C4", "#E8B14C", "#B8E0D2", "#2B2D6E", "#FCD9B6", "#FFD93D"];
+
+  function confettiBurst(x, y, count = 80, spread = Math.PI * 2, speed = 12) {
+    for (let i = 0; i < count; i++) {
+      const ang = (spread === Math.PI * 2)
+        ? Math.random() * Math.PI * 2
+        : (spread === "up" ? -Math.PI / 2 + (Math.random() - 0.5) * 1.3 : Math.random() * Math.PI * 2);
+      const sp = speed * (0.4 + Math.random() * 0.8);
+      parts.push({
+        x, y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - (spread === "up" ? 3 : 0),
+        g: 0.18 + Math.random() * 0.1,
+        size: 5 + Math.random() * 7,
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.3,
+        life: 120 + Math.random() * 80,
+        age: 0,
+        shape: Math.random() < 0.6 ? "rect" : (Math.random() < 0.5 ? "circle" : "tri"),
+        drag: 0.985 + Math.random() * 0.01,
+      });
+    }
+  }
+
+  function heartBurst(x, y, count = 18) {
+    for (let i = 0; i < count; i++) {
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI;
+      const sp = 4 + Math.random() * 5;
+      parts.push({
+        x, y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        g: 0.05,
+        size: 14 + Math.random() * 10,
+        color: ["#EC5E8A", "#F08FA9", "#F8B4C4"][Math.floor(Math.random() * 3)],
+        rot: 0, vr: 0,
+        life: 120, age: 0,
+        shape: "heart",
+        drag: 0.97,
+      });
+    }
+  }
+
+  let fireworkInterval = null;
+  function fireworks(seconds = 5) {
+    if (fireworkInterval) clearInterval(fireworkInterval);
+    const end = Date.now() + seconds * 1000;
+    fireworkInterval = setInterval(() => {
+      if (Date.now() > end) { clearInterval(fireworkInterval); fireworkInterval = null; return; }
+      const fx = 0.15 + Math.random() * 0.7;
+      const fy = 0.15 + Math.random() * 0.5;
+      confettiBurst(W * fx, H * fy, 50, Math.PI * 2, 9);
+      Audio.pop();
+    }, 600);
+  }
+
+  function clear() { parts = []; }
+
+  function drawHeart(x, y, s, c) {
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(s * 0.06, s * 0.06);
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.bezierCurveTo(-7, -3, -8, 3, 0, 8);
+    ctx.bezierCurveTo(8, 3, 7, -3, 0, 4);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    parts = parts.filter(p => p.age < p.life);
+    for (const p of parts) {
+      p.vy += p.g;
+      p.vx *= p.drag; p.vy *= p.drag;
+      p.x += p.vx; p.y += p.vy;
+      p.rot += p.vr;
+      p.age++;
+      const alpha = Math.max(0, 1 - p.age / p.life);
+      ctx.globalAlpha = alpha;
+      if (p.shape === "rect") {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        ctx.restore();
+      } else if (p.shape === "circle") {
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2); ctx.fill();
+      } else if (p.shape === "tri") {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size / 2);
+        ctx.lineTo(p.size / 2, p.size / 2);
+        ctx.lineTo(-p.size / 2, p.size / 2);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (p.shape === "heart") {
+        drawHeart(p.x, p.y, p.size, p.color);
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  return { confettiBurst, heartBurst, fireworks, clear };
+})();
+
+/* ============================================================
+   TYPEWRITER
+   ============================================================ */
+function typeText(el, text, speed = 28) {
+  return new Promise(resolve => {
+    el.textContent = "";
+    let i = 0;
+    const caret = document.createElement("span");
+    caret.className = "caret";
+    el.appendChild(caret);
+    function step() {
+      if (i < text.length) {
+        const ch = text[i++];
+        caret.before(document.createTextNode(ch));
+        // tiny chime every few chars
+        if (i % 6 === 0) Audio.chime(880 + Math.random() * 220, 0.04, "sine", 0.04);
+        setTimeout(step, ch === " " ? speed * 0.6 : speed + (Math.random() - 0.5) * 12);
+      } else {
+        caret.remove();
+        resolve();
+      }
+    }
+    step();
+  });
+}
+
+async function typeBubbles(sceneEl) {
+  const ps = sceneEl.querySelectorAll("[data-typed]");
+  for (const p of ps) {
+    // skip elements inside hidden ancestors (e.g. scene 8's deferred acha bubble)
+    if (p.offsetParent === null && getComputedStyle(p).position !== "fixed") continue;
+    const text = p.getAttribute("data-typed");
+    await typeText(p, text);
+    await new Promise(r => setTimeout(r, 220));
+  }
+}
+
+/* ============================================================
+   SCENE CONTROLLER
+   ============================================================ */
+const Story = (() => {
+  const scenes = Array.from(document.querySelectorAll(".scene"));
+  const total = scenes.length;
+  let current = 0;
+  let typing = false;
+  const sceneCallbacks = {};
+
+  // build progress dots
+  const progressEl = document.getElementById("progress");
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement("div");
+    d.className = "progress-dot";
+    if (i === 0) d.classList.add("active");
+    progressEl.appendChild(d);
+  }
+
+  function updateProgress() {
+    const dots = progressEl.querySelectorAll(".progress-dot");
+    dots.forEach((d, i) => {
+      d.classList.toggle("active", i === current);
+      d.classList.toggle("done", i < current);
+    });
+    // hide progress on finale scene
+    progressEl.classList.toggle("hide", current === total - 1);
+  }
+
+  async function goTo(idx) {
+    if (idx < 0 || idx >= total || idx === current || typing) return;
+    typing = true;
+    const prev = scenes[current];
+    const next = scenes[idx];
+    Audio.chime(523, 0.25, "triangle", 0.1);
+    setTimeout(() => Audio.chime(659, 0.3, "triangle", 0.08), 90);
+
+    prev.setAttribute("data-active", "false");
+    // reset prev's next button + typed paragraphs for replay
+    prev.querySelectorAll(".next-btn").forEach(b => b.classList.remove("show"));
+    next.setAttribute("data-active", "true");
+    current = idx;
+    updateProgress();
+    await new Promise(r => setTimeout(r, 800));
+    // run scene's typing animation
+    await typeBubbles(next);
+    // show next button (unless special case in callback)
+    const nbtn = next.querySelector(".next-btn");
+    if (nbtn) nbtn.classList.add("show");
+    // run scene-specific callback (after typing)
+    if (sceneCallbacks[idx]) sceneCallbacks[idx](next);
+    typing = false;
+  }
+
+  function next() { goTo(current + 1); }
+
+  function on(idx, fn) { sceneCallbacks[idx] = fn; }
+
+  // wire all .next-btn buttons
+  document.querySelectorAll(".next-btn").forEach(btn => {
+    btn.addEventListener("click", next);
+  });
+
+  return { goTo, next, on, get current() { return current; } };
+})();
+
+/* ============================================================
+   SCENE-SPECIFIC INTERACTIONS
+   ============================================================ */
+
+// Scene 2: tap gift image to "tie the ribbon"
+Story.on(2, (scene) => {
+  const giftFrame = scene.querySelector("#gift-frame");
+  const ribbon = scene.querySelector("#ribbon");
+  let tied = false;
+  giftFrame.addEventListener("click", () => {
+    if (tied) return;
+    tied = true;
+    ribbon.classList.add("show");
+    Audio.chime(987, 0.2, "triangle", 0.12);
+    Audio.chime(1318, 0.25, "triangle", 0.1);
+    // gentle confetti at gift location
+    const rect = giftFrame.getBoundingClientRect();
+    Fx.confettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24, Math.PI * 2, 7);
+  });
+});
+
+// Scene 3: handwritten letter appears (typewriter on card paper)
+Story.on(3, async (scene) => {
+  const line1 = scene.querySelector("#letter-line-1");
+  const line2 = scene.querySelector("#letter-line-2");
+  const sig = scene.querySelector("#letter-sig");
+  await new Promise(r => setTimeout(r, 200));
+  await typeText(line1, "Happy Birthday, Acha! 💙", 55);
+  await new Promise(r => setTimeout(r, 250));
+  await typeText(line2, "Semoga selalu jadi versi terbaikmu.", 50);
+  await new Promise(r => setTimeout(r, 250));
+  await typeText(sig, "— Mark Lee 💌", 70);
+});
+
+// Scene 4: blow candle
+Story.on(4, (scene) => {
+  const btn = scene.querySelector("#blow-btn-1");
+  const candle = scene.querySelector("#candle-1");
+  btn.addEventListener("click", () => {
+    if (candle.classList.contains("out")) return;
+    candle.classList.add("out");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ic">🌬️</span> tertiup! ✨';
+    Audio.chime(440, 0.15, "sine", 0.1);
+    Audio.chime(330, 0.3, "sine", 0.08);
+    // small heart burst from cake
+    const rect = candle.getBoundingClientRect();
+    Fx.heartBurst(rect.left + rect.width / 2, rect.top, 8);
+  });
+});
+
+// Scene 5: pop cannon
+Story.on(5, (scene) => {
+  const btn = scene.querySelector("#pop-btn");
+  let popped = false;
+  btn.addEventListener("click", () => {
+    if (popped) return;
+    popped = true;
+    Audio.pop();
+    // multiple bursts from bottom
+    Fx.confettiBurst(window.innerWidth * 0.5, window.innerHeight, 120, "up", 16);
+    setTimeout(() => Fx.confettiBurst(window.innerWidth * 0.25, window.innerHeight, 80, "up", 14), 150);
+    setTimeout(() => Fx.confettiBurst(window.innerWidth * 0.75, window.innerHeight, 80, "up", 14), 250);
+    btn.disabled = true;
+    btn.textContent = "🎊 BOOM!";
+  });
+});
+
+// Scene 6: phone notification slides in after typing
+Story.on(6, async (scene) => {
+  await new Promise(r => setTimeout(r, 300));
+  scene.querySelector("#notif").classList.add("show");
+  Audio.chime(1318, 0.08, "square", 0.12);
+  setTimeout(() => Audio.chime(1568, 0.08, "square", 0.12), 90);
+});
+
+// Scene 7: tap the gift area
+Story.on(7, (scene) => {
+  const giftBtn = scene.querySelector("#gift-btn");
+  let opened = false;
+  giftBtn.addEventListener("click", (e) => {
+    if (opened) return;
+    opened = true;
+    Audio.chime(880, 0.15, "triangle", 0.12);
+    Audio.chime(1175, 0.25, "triangle", 0.1);
+    const rect = giftBtn.getBoundingClientRect();
+    Fx.heartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+    Fx.confettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30, Math.PI * 2, 7);
+    giftBtn.style.opacity = 0;
+  });
+});
+
+// Scene 8: blow all candles + scatter wish words
+Story.on(8, (scene) => {
+  const btn = scene.querySelector("#blow-btn-2");
+  const candles = [
+    scene.querySelector("#candle-2a"),
+    scene.querySelector("#candle-2b"),
+    scene.querySelector("#candle-2c"),
+  ];
+  const acha = scene.querySelector("#acha-melt");
+  let done = false;
+  btn.addEventListener("click", async () => {
+    if (done) return;
+    done = true;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ic">✨</span> permintaan terkirim ke langit';
+    // blow candles sequentially
+    for (const c of candles) {
+      c.classList.add("out");
+      Audio.chime(440 + Math.random() * 200, 0.15, "sine", 0.08);
+      await new Promise(r => setTimeout(r, 200));
+    }
+    // scatter wish words upward — "bahagia" floods the screen + many other doa words
+    const otherWords = [
+      "sehat", "rezeki", "sukses", "cinta", "damai", "tenang", "tertawa",
+      "awet muda", "langgeng", "terkabul", "sayang", "harapan", "mimpi",
+      "indah", "ceria", "hangat", "lembut", "manis", "semangat", "berkah",
+      "doa baik", "tulus", "ikhlas", "syukur", "tersenyum"
+    ];
+    // build the list: bahagia heavily weighted (~18x) interleaved with others
+    const words = [];
+    for (let i = 0; i < 18; i++) words.push("bahagia");
+    otherWords.forEach(w => words.push(w));
+    // shuffle so "bahagia" doesn't cluster
+    for (let i = words.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [words[i], words[j]] = [words[j], words[i]];
+    }
+    const palette = ["#EC5E8A", "#2B2D6E", "#E8B14C", "#F08FA9", "#B8E0D2", "#FF8FB8", "#7A3F8F"];
+    words.forEach((w, i) => {
+      setTimeout(() => {
+        const el = document.createElement("span");
+        el.className = "wish-word go";
+        el.textContent = w;
+        el.style.left = (5 + Math.random() * 90) + "%";
+        el.style.top = (45 + Math.random() * 30) + "%";
+        // "bahagia" gets warm pink/gold + bigger size for emphasis
+        if (w === "bahagia") {
+          el.style.color = ["#EC5E8A", "#FF8FB8", "#E8B14C"][Math.floor(Math.random() * 3)];
+          el.style.fontSize = (26 + Math.random() * 14) + "px";
+          el.style.fontWeight = "700";
+        } else {
+          el.style.color = palette[Math.floor(Math.random() * palette.length)];
+          el.style.fontSize = (20 + Math.random() * 10) + "px";
+        }
+        scene.appendChild(el);
+        setTimeout(() => el.remove(), 4800);
+      }, i * 70);
+      // occasional heart sparkle alongside
+      if (i % 6 === 0) {
+        setTimeout(() => {
+          Fx.heartBurst(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.7, 6);
+        }, i * 70 + 80);
+      }
+    });
+    // gentle chime cascade as wishes rise
+    for (let k = 0; k < 6; k++) {
+      setTimeout(() => Audio.chime(660 + k * 80, 0.12, "sine", 0.06), 200 + k * 250);
+    }
+    // reveal acha bubble after the bahagia storm settles a bit
+    await new Promise(r => setTimeout(r, 1800));
+    acha.style.display = "block";
+    await typeText(acha.querySelector("[data-typed]"), acha.querySelector("[data-typed]").getAttribute("data-typed"));
+  });
+});
+
+// Scene 9 (finale): auto-trigger fireworks + birthday tune
+Story.on(9, async (scene) => {
+  Audio.birthdayTune();
+  Fx.fireworks(6);
+  // periodic confetti from sides
+  let count = 0;
+  const interval = setInterval(() => {
+    if (count >= 4) { clearInterval(interval); return; }
+    count++;
+    Fx.confettiBurst(0, window.innerHeight * 0.7, 50, "up", 18);
+    Fx.confettiBurst(window.innerWidth, window.innerHeight * 0.7, 50, "up", 18);
+  }, 1200);
+
+  // celebrate button = more fireworks
+  scene.querySelector("#celebrate-btn").addEventListener("click", () => {
+    Audio.birthdayTune();
+    Fx.fireworks(5);
+    Fx.confettiBurst(window.innerWidth / 2, window.innerHeight * 0.4, 100, Math.PI * 2, 12);
+  });
+
+  // restart
+  scene.querySelector("#restart-btn").addEventListener("click", () => {
+    location.reload();
+  });
+});
+
+/* ============================================================
+   INTRO START
+   ============================================================ */
+document.getElementById("start-btn").addEventListener("click", (e) => {
+  Audio.resume();
+  Audio.startAmbient();
+
+  // === KABOOM: dramatic gift explosion ===
+  const btn = e.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  // white flash overlay
+  const flash = document.getElementById("kaboom-flash");
+  flash.classList.remove("go");
+  void flash.offsetWidth; // restart animation
+  flash.classList.add("go");
+
+  // screen shake
+  document.body.classList.add("kaboom");
+  setTimeout(() => document.body.classList.remove("kaboom"), 600);
+
+  // button explode animation
+  btn.classList.add("exploding");
+
+  // initial mega-burst from button
+  Fx.confettiBurst(cx, cy, 220, Math.PI * 2, 18);
+  Fx.heartBurst(cx, cy, 28);
+
+  // explosion sound stack
+  Audio.pop();
+  Audio.arpeggio([523, 659, 784, 1047, 1318], 0.07, 0.35);
+  setTimeout(() => Audio.chime(1568, 0.18, "triangle", 0.12), 100);
+  setTimeout(() => Audio.chime(1976, 0.22, "triangle", 0.1), 220);
+  setTimeout(() => Audio.chime(2349, 0.25, "sine", 0.08), 340);
+
+  // delayed side bursts (corners)
+  setTimeout(() => {
+    Fx.confettiBurst(window.innerWidth * 0.15, window.innerHeight * 0.5, 70, "up", 14);
+    Fx.confettiBurst(window.innerWidth * 0.85, window.innerHeight * 0.5, 70, "up", 14);
+    Audio.pop();
+  }, 140);
+
+  // big upward bursts from bottom corners
+  setTimeout(() => {
+    Fx.confettiBurst(window.innerWidth * 0.2, window.innerHeight, 90, "up", 18);
+    Fx.confettiBurst(window.innerWidth * 0.8, window.innerHeight, 90, "up", 18);
+    Audio.pop();
+  }, 280);
+
+  // center finishing burst
+  setTimeout(() => {
+    Fx.confettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.7, 120, Math.PI * 2, 14);
+    Fx.heartBurst(window.innerWidth * 0.5, window.innerHeight * 0.6, 20);
+  }, 420);
+
+  // brief fireworks shower
+  Fx.fireworks(2.5);
+
+  // advance story after the boom
+  setTimeout(() => Story.next(), 480);
+});
+
+/* ============================================================
+   MUSIC TOGGLE
+   ============================================================ */
+const musicBtn = document.getElementById("music-btn");
+const musicIcon = document.getElementById("music-icon");
+musicBtn.addEventListener("click", () => {
+  const newOn = !Audio.isOn();
+  Audio.setOn(newOn);
+  musicBtn.dataset.on = newOn;
+  musicIcon.textContent = newOn ? "♪" : "·";
+  musicBtn.setAttribute("aria-label", newOn ? "Matikan musik" : "Hidupkan musik");
+});
+
+/* ============================================================
+   AUTO-PLAY MUSIC ON PAGE OPEN
+   - tries immediately; if browser blocks autoplay (most do),
+     starts on the user's first interaction anywhere on the page
+   ============================================================ */
+(function autoPlayMusic() {
+  const audio = document.getElementById("bg-music");
+  if (!audio) return;
+
+  // try eager autoplay (works if user previously interacted with the origin)
+  Audio.startAmbient();
+
+  // fallback: first interaction triggers playback
+  const events = ["pointerdown", "touchstart", "keydown", "scroll", "mousemove"];
+  const tryStart = () => {
+    Audio.resume();
+    Audio.startAmbient();
+    // if it actually started, detach listeners
+    setTimeout(() => {
+      if (audio && !audio.paused) {
+        events.forEach((evt) => document.removeEventListener(evt, tryStart, true));
+      }
+    }, 200);
+  };
+  events.forEach((evt) => document.addEventListener(evt, tryStart, true));
+})();
+
+/* ============================================================
+   KEYBOARD CONTROL (desktop)
+   ============================================================ */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+    if (Story.current === 0) { document.getElementById("start-btn").click(); }
+    else { Story.next(); }
+  }
+});
+
+/* ============================================================
+   PREVENT IOS RUBBER-BAND
+   ============================================================ */
+document.body.addEventListener("touchmove", (e) => {
+  if (e.target.closest(".scrollable")) return;
+  e.preventDefault();
+}, { passive: false });
+
+</script>
+</body>
+</html>
